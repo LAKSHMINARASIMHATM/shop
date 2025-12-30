@@ -301,9 +301,13 @@ async def upload_bill(
         contents = await file.read()
         image = Image.open(io.BytesIO(contents))
         
+        # Convert PIL image to numpy array for EasyOCR
+        import numpy as np
+        image_array = np.array(image)
+        
         # Perform OCR
         logger.info("Performing OCR...")
-        result = reader.readtext(image)
+        result = reader.readtext(image_array)
         
         # Extract text
         extracted_text = " ".join([text for (bbox, text, prob) in result])
